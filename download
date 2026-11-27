@@ -1,0 +1,29 @@
+# Gradle
+.gradle/
+build/
+out/
+classes/
+
+# IntelliJ IDEA
+.idea/
+*.iml
+*.ipr
+
+# Eclipse
+.classpath
+.project
+.settings/
+
+# Visual Studio Code
+.vscode/
+
+# macOS
+.DS_Store
+
+# Loom
+.loom/
+remappedSrc/
+
+# Java
+*.class
+hs_err_pid*

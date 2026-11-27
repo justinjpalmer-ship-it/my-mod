@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "money-tracker",
+  "version": "${version}",
+  "name": "Money Tracker",
+  "description": "Reads your money from the sidebar scoreboard and shows how much you've gone up or down this session.",
+  "authors": ["You"],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "main": ["com.moneytracker.MoneyTracker"],
+    "client": ["com.moneytracker.MoneyTrackerClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
