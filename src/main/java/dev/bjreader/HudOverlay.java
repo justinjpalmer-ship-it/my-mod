@@ -18,11 +18,17 @@ public final class HudOverlay {
 
     private static String[] lines() {
         TableState t = BlackjackReader.table;
+        if (CardDatabase.config().viewerTwoHands) {
+            return new String[]{"VIEWER 1: " + amount(t.viewer()), "VIEWER 2: " + amount(t.viewer2()), "HOST: " + amount(t.host())};
+        }
         return new String[]{"VIEWER: " + amount(t.viewer()), "HOST: " + amount(t.host())};
     }
 
     private static int[] colors() {
         TableState t = BlackjackReader.table;
+        if (CardDatabase.config().viewerTwoHands) {
+            return new int[]{color(t.viewer()), color(t.viewer2()), color(t.host())};
+        }
         return new int[]{color(t.viewer()), color(t.host())};
     }
 
@@ -30,11 +36,11 @@ public final class HudOverlay {
         Minecraft mc = Minecraft.getInstance();
         int w = 0;
         for (String l : lines()) w = Math.max(w, mc.font.width(l));
-        return Math.max(w, mc.font.width("VIEWER: 00")) + PAD * 2;
+        return Math.max(w, mc.font.width("VIEWER 1: 00")) + PAD * 2;
     }
 
     public static int height() {
-        return 2 * LINE_H + PAD * 2 - 2;
+        return lines().length * LINE_H + PAD * 2 - 2;
     }
 
     /** Draws the box with its top-left corner at (x, y), kept on screen. */

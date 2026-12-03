@@ -19,6 +19,8 @@ public final class CardDatabase {
         /** Where the box sits on screen (top-left corner, in GUI pixels) */
         public double hudX = 4;
         public double hudY = 4;
+        /** Viewer is playing two hands (split) */
+        public boolean viewerTwoHands = false;
         /** map picture fingerprint -> rank */
         public Map<String, String> cards = new HashMap<>();
     }

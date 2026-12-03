@@ -39,6 +39,7 @@ public class BjScreen extends Screen {
         add(cx - 155, y, 100, "Not a card", BjActions::ignore);
         add(cx - 50, y, 100, "Forget this card", BjActions::forget);
         add(cx + 55, y, 100, "Forget ALL cards", BjActions::resetAll);
+        add(cx - 50, y + 24, 100, "Viewer hands: " + (cfg.viewerTwoHands ? "2" : "1"), BjActions::toggleTwoHands);
 
         addRenderableWidget(Button.builder(Component.literal("Done"), b -> onClose())
                 .pos(cx - 50, height - 30).size(100, 20).build());
@@ -60,12 +61,15 @@ public class BjScreen extends Screen {
         graphics.centeredText(font, "Range: " + CardDatabase.config().radius, cx + 105, 40, 0xFFFFFFFF);
 
         TableState t = BlackjackReader.table;
-        graphics.centeredText(font, "VIEWER: " + summary(t.viewer()) + "     HOST: " + summary(t.host()), cx, 64, 0xFFFFFFFF);
+        String viewer = CardDatabase.config().viewerTwoHands
+                ? "VIEWER 1: " + summary(t.viewer()) + "   VIEWER 2: " + summary(t.viewer2())
+                : "VIEWER: " + summary(t.viewer());
+        graphics.centeredText(font, viewer + "     HOST: " + summary(t.host()), cx, 64, 0xFFFFFFFF);
         graphics.centeredText(font, "Card you're looking at: "
                 + BjActions.describe(BlackjackReader.lookingAt, BlackjackReader.lookingAtMap), cx, 80, 0xFF55FFFF);
         graphics.centeredText(font, "Click a button to teach it what that card is:", cx, 96, 0xFFAAAAAA);
 
-        if (!status.isEmpty()) graphics.centeredText(font, status, cx, 168, 0xFF55FF55);
+        if (!status.isEmpty()) graphics.centeredText(font, status, cx, 192, 0xFF55FF55);
         graphics.centeredText(font, "Taught cards: " + CardDatabase.config().cards.size(), cx, height - 44, 0xFF888888);
     }
 

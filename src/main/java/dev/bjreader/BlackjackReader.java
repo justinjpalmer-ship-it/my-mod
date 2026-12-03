@@ -6,6 +6,7 @@ import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.minecraft.client.KeyMapping;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.decoration.ItemFrame;
 import org.slf4j.Logger;
@@ -22,6 +23,7 @@ public class BlackjackReader implements ClientModInitializer {
     public static volatile boolean lookingAtMap = false;
 
     public static KeyMapping menuKey;
+    public static KeyMapping twoHandsKey;
 
     @Override
     public void onInitializeClient() {
@@ -29,10 +31,18 @@ public class BlackjackReader implements ClientModInitializer {
 
         menuKey = KeyMappingHelper.registerKeyMapping(new KeyMapping(
                 "key.blackjackreader.menu", InputConstants.Type.KEYBOARD, InputConstants.KEY_B, KeyMapping.Category.MISC));
+        twoHandsKey = KeyMappingHelper.registerKeyMapping(new KeyMapping(
+                "key.blackjackreader.twohands", InputConstants.Type.KEYBOARD, InputConstants.KEY_H, KeyMapping.Category.MISC));
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             while (menuKey.consumeClick()) {
                 if (client.gui.screen() == null) client.gui.setScreen(new BjScreen());
+            }
+
+            while (twoHandsKey.consumeClick()) {
+                if (client.player != null) {
+                    client.player.displayClientMessage(Component.literal(BjActions.toggleTwoHands()), true);
+                }
             }
 
             if (client.player == null || client.level == null) {

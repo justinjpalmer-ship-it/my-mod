@@ -73,6 +73,15 @@ public final class BjActions {
         return "On-screen box " + (CardDatabase.config().hudEnabled ? "on" : "off") + ".";
     }
 
+    public static String toggleTwoHands() {
+        CardDatabase.config().viewerTwoHands = !CardDatabase.config().viewerTwoHands;
+        CardDatabase.save();
+        refresh();
+        return CardDatabase.config().viewerTwoHands
+                ? "Viewer: 2 hands (left column = hand 1, right column = hand 2)"
+                : "Viewer: 1 hand";
+    }
+
     public static String resetAll() {
         CardDatabase.config().cards.clear();
         CardDatabase.save();

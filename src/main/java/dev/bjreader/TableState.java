@@ -1,10 +1,13 @@
 package dev.bjreader;
 
-/** Both hands on the table: VIEWER = left side, HOST = right side. */
-public record TableState(HandState viewer, HandState host) {
-    public static final TableState EMPTY = new TableState(HandState.EMPTY, HandState.EMPTY);
+/**
+ * Hands on the table. VIEWER = left side, HOST = right side.
+ * When the viewer plays two hands, viewer = hand 1 (left column), viewer2 = hand 2 (right column).
+ */
+public record TableState(HandState viewer, HandState viewer2, HandState host, boolean split) {
+    public static final TableState EMPTY = new TableState(HandState.EMPTY, HandState.EMPTY, HandState.EMPTY, false);
 
     public boolean isEmpty() {
-        return viewer.isEmpty() && host.isEmpty();
+        return viewer.isEmpty() && viewer2.isEmpty() && host.isEmpty();
     }
 }
