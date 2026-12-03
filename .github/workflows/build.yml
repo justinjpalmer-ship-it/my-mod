@@ -1,6 +1,9 @@
 name: Build mod
 on: [push, workflow_dispatch]
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -18,3 +21,15 @@ jobs:
         with:
           name: blackjack-reader-jar
           path: build/libs/blackjack-reader-*.jar
+      # Save the finished jar into dist/ on this branch so it can be downloaded directly
+      - name: Commit jar to dist/
+        run: |
+          mkdir -p dist
+          rm -f dist/*.jar
+          cp build/libs/blackjack-reader-*.jar dist/
+          rm -f dist/*-sources.jar
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add dist
+          git diff --cached --quiet || git commit -m "Add built jar"
+          git push
