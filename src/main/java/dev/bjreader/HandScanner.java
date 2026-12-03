@@ -88,7 +88,12 @@ public final class HandScanner {
         }
         Direction facing = counts.entrySet().stream().max(Map.Entry.comparingByValue()).get().getKey();
         Direction r = facing.getCounterClockWise();
-        return new Vec3(r.getStepX(), 0, r.getStepZ());
+        Vec3 right = new Vec3(r.getStepX(), 0, r.getStepZ());
+        // Make sure "right" matches YOUR right when you face the board,
+        // so the left side is always VIEWER and the right side is always HOST.
+        Vec3 yourRight = client.player.getViewVector(1f).cross(new Vec3(0, 1, 0));
+        if (right.dot(yourRight) < 0) right = right.scale(-1);
+        return right;
     }
 
     private static double side(ItemFrame f, Vec3 right) {
