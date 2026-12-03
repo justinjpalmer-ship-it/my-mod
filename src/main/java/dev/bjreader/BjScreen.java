@@ -22,7 +22,8 @@ public class BjScreen extends Screen {
         int y = 34;
 
         add(cx - 155, y, 100, "Box: " + (cfg.hudEnabled ? "On" : "Off"), BjActions::toggleHud);
-        add(cx - 50, y, 100, "Box: " + BjActions.CORNERS[cfg.corner], BjActions::cycleCorner);
+        addRenderableWidget(Button.builder(Component.literal("Move box"), b -> minecraft.gui.setScreen(new MoveHudScreen(this)))
+                .pos(cx - 50, y).size(100, 20).build());
         add(cx + 55, y, 20, "-", () -> BjActions.setRadius(CardDatabase.config().radius - 0.5));
         add(cx + 135, y, 20, "+", () -> BjActions.setRadius(CardDatabase.config().radius + 0.5));
 

@@ -7,8 +7,6 @@ import net.minecraft.world.entity.decoration.ItemFrame;
 public final class BjActions {
     private BjActions() {}
 
-    public static final String[] CORNERS = {"Top left", "Top right", "Bottom left", "Bottom right"};
-
     private static Minecraft mc() {
         return Minecraft.getInstance();
     }
@@ -73,12 +71,6 @@ public final class BjActions {
         CardDatabase.config().hudEnabled = !CardDatabase.config().hudEnabled;
         CardDatabase.save();
         return "On-screen box " + (CardDatabase.config().hudEnabled ? "on" : "off") + ".";
-    }
-
-    public static String cycleCorner() {
-        CardDatabase.config().corner = (CardDatabase.config().corner + 1) % CORNERS.length;
-        CardDatabase.save();
-        return "Box moved to " + CORNERS[CardDatabase.config().corner].toLowerCase() + ".";
     }
 
     public static String resetAll() {

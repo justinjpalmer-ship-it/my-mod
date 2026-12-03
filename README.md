@@ -20,7 +20,7 @@ your blackjack total in the top-left corner (aces count as 1 or 11 automatically
 2. Put the jar **and** Fabric API (https://modrinth.com/mod/fabric-api, 1.21.1 version) in your `.minecraft/mods` folder.
 
 ## Use
-- A small box in the top-left shows the mod is running. Press **B** (or type `/bj`) to open the menu.
+- A small box shows the VIEWER and HOST totals. Press **B** (or type `/bj`) to open the menu, then **Move box** and drag it wherever you like.
 - In the menu: turn the box on/off, move it to another corner, change the range, and teach cards by clicking a button while you look at a card.
 - Stand in front of the blackjack board. The top-left shows two totals:
   **VIEWER** (the left two columns) and **HOST** (the right two columns).

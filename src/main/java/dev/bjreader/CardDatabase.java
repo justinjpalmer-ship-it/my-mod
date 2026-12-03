@@ -16,8 +16,9 @@ public final class CardDatabase {
     public static class Data {
         public double radius = 6.0;
         public boolean hudEnabled = true;
-        /** 0 top-left, 1 top-right, 2 bottom-left, 3 bottom-right */
-        public int corner = 0;
+        /** Where the box sits on screen (top-left corner, in GUI pixels) */
+        public double hudX = 4;
+        public double hudY = 4;
         /** map picture fingerprint -> rank */
         public Map<String, String> cards = new HashMap<>();
     }
