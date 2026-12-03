@@ -41,7 +41,7 @@ public class BlackjackReader implements ClientModInitializer {
 
             while (twoHandsKey.consumeClick()) {
                 if (client.player != null) {
-                    client.player.displayClientMessage(Component.literal(BjActions.toggleTwoHands()), true);
+                    client.gui.hud.setOverlayMessage(Component.literal(BjActions.toggleTwoHands()), false);
                 }
             }
 
