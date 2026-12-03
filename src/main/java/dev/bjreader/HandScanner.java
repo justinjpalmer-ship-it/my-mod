@@ -24,32 +24,29 @@ public final class HandScanner {
     }
 
     /**
-     * Works out the board layout from EVERY item frame on it (empty ones, pictures
-     * and cards), so the split never moves when cards change:
-     *  - left half of the board = VIEWER, right half = HOST (host is always one hand)
-     *  - in two-hand mode, the viewer's left column = hand 1, right column = hand 2
-     * Left/right comes from the way the board faces, not where you're looking.
+     * Splits the board by item-frame COLUMN, counted from the left as you face it:
+     *   column 1 = VIEWER 1, column 2 = VIEWER 2, column 3 and every column after = HOST.
+     * With two hands off, columns 1 and 2 together are one VIEWER hand.
+     * Columns come from every frame on the board (empty ones and pictures too),
+     * so they never move when cards change.
      */
     public static TableState scan(Minecraft client) {
         AABB box = client.player.getBoundingBox().inflate(CardDatabase.config().radius);
-        List<ItemFrame> frames = client.level.getEntitiesOfClass(ItemFrame.class, box, f -> true);
+        List<ItemFrame> all = client.level.getEntitiesOfClass(ItemFrame.class, box, f -> true);
+        if (all.isEmpty()) return TableState.EMPTY;
+
+        Direction facing = boardFacing(all);
+        Vec3 right = boardRight(facing, client);
+
+        // Only frames on the board wall (facing the same way)
+        List<ItemFrame> frames = new ArrayList<>();
+        for (ItemFrame f : all) if (facing == null || f.getDirection() == facing) frames.add(f);
         if (frames.isEmpty()) return TableState.EMPTY;
 
-        Vec3 right = boardRight(frames, client);
-
-        // Middle of the board, from all frames
-        double middle = 0;
-        for (ItemFrame f : frames) middle += side(f, right);
-        middle /= frames.size();
-
-        // Middle of the viewer's side (between its two columns), from all frames on that side
-        double viewerMiddle = 0;
-        int viewerFrames = 0;
-        for (ItemFrame f : frames) {
-            double s = side(f, right);
-            if (s < middle) { viewerMiddle += s; viewerFrames++; }
-        }
-        viewerMiddle = viewerFrames == 0 ? middle : viewerMiddle / viewerFrames;
+        // Distinct columns, left to right
+        java.util.TreeSet<Integer> columns = new java.util.TreeSet<>();
+        for (ItemFrame f : frames) columns.add(column(f, right));
+        List<Integer> order = new ArrayList<>(columns);
 
         boolean split = CardDatabase.config().viewerTwoHands;
         List<String> v1 = new ArrayList<>(), v2 = new ArrayList<>(), host = new ArrayList<>();
@@ -60,10 +57,10 @@ public final class HandScanner {
             String rank = CardReader.identify(stack, client.level);
             if (Ranks.IGNORE.equals(rank)) continue;
 
-            double s = side(f, right);
-            int which;                       // 0 = viewer (hand 1), 1 = viewer hand 2, 2 = host
-            if (s >= middle) which = 2;      // host side: always the host
-            else if (split && s >= viewerMiddle) which = 1;
+            int col = order.indexOf(column(f, right)); // 0 = leftmost
+            int which;                                  // 0 = viewer (hand 1), 1 = viewer hand 2, 2 = host
+            if (col >= 2) which = 2;
+            else if (col == 1 && split) which = 1;
             else which = 0;
 
             if (rank == null) {
@@ -75,29 +72,35 @@ public final class HandScanner {
         return new TableState(HandState.of(v1, u1), HandState.of(v2, u2), HandState.of(host, uh), split);
     }
 
-    /** "Right" as seen by someone standing in front of the board, from the way most frames face. */
-    private static Vec3 boardRight(List<ItemFrame> frames, Minecraft client) {
+    /** Column number of a frame along the board (bigger = further right). */
+    private static int column(ItemFrame f, Vec3 right) {
+        net.minecraft.core.BlockPos p = f.blockPosition();
+        return (int) Math.round(p.getX() * right.x + p.getZ() * right.z);
+    }
+
+    /** The way most frames face (out of the wall), or null if they're on a floor/ceiling. */
+    private static Direction boardFacing(List<ItemFrame> frames) {
         Map<Direction, Integer> counts = new HashMap<>();
         for (ItemFrame f : frames) {
             Direction d = f.getDirection();
             if (d.getAxis().isHorizontal()) counts.merge(d, 1, Integer::sum);
         }
-        if (counts.isEmpty()) {
-            // Frames on floor/ceiling: fall back to where you're looking
-            return client.player.getViewVector(1f).cross(new Vec3(0, 1, 0)).normalize();
-        }
-        Direction facing = counts.entrySet().stream().max(Map.Entry.comparingByValue()).get().getKey();
-        Direction r = facing.getCounterClockWise();
-        Vec3 right = new Vec3(r.getStepX(), 0, r.getStepZ());
-        // Make sure "right" matches YOUR right when you face the board,
-        // so the left side is always VIEWER and the right side is always HOST.
-        Vec3 yourRight = client.player.getViewVector(1f).cross(new Vec3(0, 1, 0));
-        if (right.dot(yourRight) < 0) right = right.scale(-1);
-        return right;
+        if (counts.isEmpty()) return null;
+        return counts.entrySet().stream().max(Map.Entry.comparingByValue()).get().getKey();
     }
 
-    private static double side(ItemFrame f, Vec3 right) {
-        return f.position().dot(right);
+    /** "Right" as seen by you when facing the board. */
+    private static Vec3 boardRight(Direction facing, Minecraft client) {
+        Vec3 yourRight = client.player.getViewVector(1f).cross(new Vec3(0, 1, 0));
+        if (facing == null) {
+            // Board on a floor/ceiling: use the axis closest to your right
+            return Math.abs(yourRight.x) >= Math.abs(yourRight.z)
+                    ? new Vec3(Math.signum(yourRight.x), 0, 0) : new Vec3(0, 0, Math.signum(yourRight.z));
+        }
+        Direction r = facing.getCounterClockWise();
+        Vec3 right = new Vec3(r.getStepX(), 0, r.getStepZ());
+        if (right.dot(yourRight) < 0) right = right.scale(-1);
+        return right;
     }
 
     /** The map you're looking at (aimed within ~14 degrees), or null. */
