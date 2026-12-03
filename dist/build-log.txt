@@ -1,0 +1,50 @@
+Fetching distribution.
+Downloading https://services.gradle.org/distributions/gradle-9.8.2-bin.zip
+..............10%..............20%...............30%..............40%...............50%..............60%...............70%..............80%...............90%..............100%
+
+Welcome to Gradle 9.8.2!
+
+Here are the highlights of this release:
+ - Java 27 support
+ - Maven mirror settings reuse
+ - Linked problem locations in build output
+
+For more details see https://docs.gradle.org/9.8.2/release-notes.html
+
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+> Configure project :
+Fabric Loom: 1.19.7
+
+> Task :compileJava
+/home/runner/work/my-mod/my-mod/src/main/java/dev/bjreader/BlackjackReader.java:44: error: cannot find symbol
+                    client.player.displayClientMessage(Component.literal(BjActions.toggleTwoHands()), true);
+                                 ^
+  symbol:   method displayClientMessage(MutableComponent,boolean)
+  location: variable player of type LocalPlayer
+1 error
+
+> Task :compileJava FAILED
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796318998054.json
+
+[Incubating] Problems report is available at: file:///home/runner/work/my-mod/my-mod/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':compileJava' (registered by plugin class 'org.gradle.api.plugins.JavaBasePlugin').
+> Compilation failed; see the compiler output below.
+  /home/runner/work/my-mod/my-mod/src/main/java/dev/bjreader/BlackjackReader.java:44: error: cannot find symbol
+                      client.player.displayClientMessage(Component.literal(BjActions.toggleTwoHands()), true);
+                                   ^
+    symbol:   method displayClientMessage(MutableComponent,boolean)
+    location: variable player of type LocalPlayer
+  1 error
+
+* Try:
+> Check your code and dependencies to fix the compilation error(s)
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+
+BUILD FAILED in 32s
+1 actionable task: 1 executed
