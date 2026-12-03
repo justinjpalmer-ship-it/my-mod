@@ -19,7 +19,7 @@ public final class BjCommands {
                 literal("bj")
                         .executes(c -> {
                             Minecraft mc = c.getSource().getClient();
-                            mc.execute(() -> mc.setScreen(new BjScreen()));
+                            mc.execute(() -> mc.gui.setScreen(new BjScreen()));
                             return 1;
                         })
                         .then(literal("learn").then(argument("rank", StringArgumentType.word())

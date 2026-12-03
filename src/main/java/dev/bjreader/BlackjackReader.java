@@ -32,7 +32,7 @@ public class BlackjackReader implements ClientModInitializer {
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             while (menuKey.consumeClick()) {
-                if (client.screen == null) client.setScreen(new BjScreen());
+                if (client.gui.screen() == null) client.gui.setScreen(new BjScreen());
             }
 
             if (client.player == null || client.level == null) {

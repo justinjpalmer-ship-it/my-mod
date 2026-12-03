@@ -14,8 +14,8 @@ public final class HudOverlay {
 
     public static void render(GuiGraphicsExtractor graphics) {
         Minecraft mc = Minecraft.getInstance();
-        if (mc.player == null || mc.options.hideGui || !CardDatabase.config().hudEnabled) return;
-        if (mc.screen instanceof BjScreen) return;
+        if (mc.player == null || !CardDatabase.config().hudEnabled) return;
+        if (mc.gui.screen() instanceof BjScreen) return;
 
         String key = BlackjackReader.menuKey.getTranslatedKeyMessage().getString();
         List<Line> lines = new ArrayList<>();
