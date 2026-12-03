@@ -28,7 +28,7 @@ your blackjack total in the top-left corner (aces count as 1 or 11 automatically
   and type `/bj ignore`, so they don't count as cards. Do the same for a face-down card back if the game uses one.
 - If the server names its card maps (like "King of Hearts"), cards are read straight away.
 - If a card shows as **unknown**, look straight at it and type `/bj learn K`
-  (or `A`, `2`-`10`, `J`, `Q`). It remembers that card's picture, so you only teach each card once.
+  (or `3`-`10`, or `1/11` for the ace). It remembers that card's picture, so you only teach each card once.
 
 | Command | What it does |
 |---|---|

@@ -9,7 +9,6 @@ import java.util.function.Supplier;
 
 /** The Blackjack Reader menu (press B, or type /bj). */
 public class BjScreen extends Screen {
-    private static final String[] RANKS = {"A", "2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K"};
     private String status = "";
 
     public BjScreen() {
@@ -28,18 +27,14 @@ public class BjScreen extends Screen {
         add(cx + 135, y, 20, "+", () -> BjActions.setRadius(CardDatabase.config().radius + 0.5));
 
         y = 110;
-        int bw = 30, gap = 4;
-        for (int i = 0; i < RANKS.length; i++) {
-            int row = i < 7 ? 0 : 1;
-            int col = row == 0 ? i : i - 7;
-            int count = row == 0 ? 7 : 6;
-            int rowWidth = count * bw + (count - 1) * gap;
-            int x = cx - rowWidth / 2 + col * (bw + gap);
-            String r = RANKS[i];
-            add(x, y + row * 24, bw, r, () -> BjActions.learn(r));
+        int bw = 32, gap = 4;
+        int rowWidth = Ranks.ALL.length * bw + (Ranks.ALL.length - 1) * gap;
+        for (int i = 0; i < Ranks.ALL.length; i++) {
+            String r = Ranks.ALL[i];
+            add(cx - rowWidth / 2 + i * (bw + gap), y, bw, Ranks.display(r), () -> BjActions.learn(r));
         }
 
-        y += 52;
+        y += 28;
         add(cx - 155, y, 100, "Not a card", BjActions::ignore);
         add(cx - 50, y, 100, "Forget this card", BjActions::forget);
         add(cx + 55, y, 100, "Forget ALL cards", BjActions::resetAll);
@@ -69,7 +64,7 @@ public class BjScreen extends Screen {
                 + BjActions.describe(BlackjackReader.lookingAt, BlackjackReader.lookingAtMap), cx, 80, 0xFF55FFFF);
         graphics.centeredText(font, "Click a button to teach it what that card is:", cx, 96, 0xFFAAAAAA);
 
-        if (!status.isEmpty()) graphics.centeredText(font, status, cx, 192, 0xFF55FF55);
+        if (!status.isEmpty()) graphics.centeredText(font, status, cx, 168, 0xFF55FF55);
         graphics.centeredText(font, "Taught cards: " + CardDatabase.config().cards.size(), cx, height - 44, 0xFF888888);
     }
 

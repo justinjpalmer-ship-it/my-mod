@@ -63,7 +63,7 @@ public final class HudOverlay {
             if (h.soft() && h.total() < 21) s.append(" soft");
             if (h.total() > 21) { s.append(" BUST"); color = 0xFFFF5555; }
             else if (h.total() == 21) { s.append(" 21!"); color = 0xFF55FF55; }
-            s.append("   (").append(String.join(" ", h.ranks())).append(")");
+            s.append("   (").append(String.join(" ", h.ranks().stream().map(Ranks::display).toList())).append(")");
         }
         if (h.unknown() > 0) s.append(" +").append(h.unknown()).append("?");
         lines.add(new Line(s.toString(), color));

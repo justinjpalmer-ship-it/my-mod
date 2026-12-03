@@ -24,12 +24,12 @@ public final class BjActions {
 
     public static String learn(String input) {
         String rank = Ranks.normalize(input);
-        if (rank == null) return "Use A, 2-10, J, Q or K.";
+        if (rank == null) return "Use 3-10 or 1/11.";
         String fp = target();
         if (fp.startsWith("!")) return fp.substring(1);
         CardDatabase.learn(fp, rank);
         refresh();
-        return "Got it - that card is " + rank + ".";
+        return "Got it - that card is " + Ranks.display(rank) + ".";
     }
 
     public static String ignore() {
@@ -58,7 +58,7 @@ public final class BjActions {
         if (!lookingAtMap) return "Not looking at a card";
         if (rank == null) return "Unknown card - teach it";
         if (Ranks.IGNORE.equals(rank)) return "Ignored (not a card)";
-        return rank + " (worth " + (rank.equals("A") ? "1 or 11" : Ranks.value(rank)) + ")";
+        return rank.equals("A") ? "1/11" : rank;
     }
 
     public static String setRadius(double blocks) {
