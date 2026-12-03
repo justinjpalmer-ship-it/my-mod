@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "blackjackreader",
+  "version": "${version}",
+  "name": "Blackjack Reader",
+  "description": "Reads blackjack cards shown as maps in item frames and displays VIEWER and HOST totals.",
+  "authors": ["You"],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["dev.bjreader.BlackjackReader"]
+  },
+  "depends": {
+    "fabricloader": ">=0.19.0",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
